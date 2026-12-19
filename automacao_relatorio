@@ -1,0 +1,96 @@
+--------------------------------------------------
+ACESSANDO A BASE DE DADOS
+--------------------------------------------------
+import pyautogui
+import time
+
+# principais comandos do pyautogui
+# pyautogui.click -> clicar
+# pyautogui.press -> aperta 1 tecla
+# pyautogui.write -> escrever um texto
+# pyautogui.hotkey -> apertar uma combinação de teclas
+
+link = "https://drive.google.com/drive/folders/149xknr9JvrlEnhNWO49zPcw0PW5icxga"
+
+# Passo a passo do desafio
+# Passo 1: entrar no sistema da empresa  (link do drive, nesse caso) 
+# abrir o navegador, digitar o link do drive e apertar enter
+pyautogui.press("win")
+pyautogui.write("chrome")
+pyautogui.press("enter")
+time.sleep(3)
+pyautogui.write(link)
+pyautogui.press("enter")
+time.sleep(5)
+
+# Passo 2: Navegar no sistema para encontrar a base de dados
+pyautogui.click(x=400, y=425, clicks=2)
+time.sleep(1)
+
+# Passo 3: Exportar a base de dados (baixar o arquivo)
+pyautogui.click(x=460, y=414) # seleciona o arquivo
+pyautogui.click(x=1338, y=413) # cliica nos 3 pontos
+time.sleep(2)
+pyautogui.click(x=1126, y=498) # clicar em fazer download
+time.sleep(5) # espera o download terminar
+
+--------------------------------------------------
+CALCULANDO: FATURAMENTO E QUANTIDADE DE PRODUTOS
+--------------------------------------------------
+import pandas
+
+# Passo 4: Calculas os indicadores de faturamento e de quantidade de produtos vendidos
+# abrir a base de dados
+caminho = r"C:\Users\Talita\Downloads\Vendas - Dez.xlsx"
+tabela = pandas.read_excel(caminho)
+
+# ver as informações da base de dados
+display(tabela)
+
+# somar o faturamento de todos os produtos
+faturamento = tabela["Valor Final"].sum()
+
+# somar a quantidadee de produtos 
+qtdd_produtos = tabela["Quantidade"].sum()
+
+print(faturamento)
+print(qtdd_produtos)
+
+--------------------------------------------------
+ENVIANDO E-MAIL COM INFORMAÇÕES OBTIDAS
+--------------------------------------------------
+import pyperclip #acentos sem falhas
+
+# Passo 5: Enviar as informações por e-mail
+pyautogui.hotkey("ctrl", "t") # abrir uma nova aba
+pyautogui.write("https://mail.google.com/")
+pyautogui.press("enter")
+time.sleep(5)
+
+pyautogui.click(x=195, y=146) # clicar no botão escrever
+time.sleep(7)
+pyautogui.click(x=843, y=323) # clicar no campo do destinatário
+time.sleep(1)
+pyperclip.copy("gilimaolliveira+codigopy@gmail.com")
+pyautogui.hotkey("ctrl", "v")
+pyautogui.press("enter")  # Confirma o e-mail no Gmail
+time.sleep(0.5)
+pyautogui.press("tab") # apertar tab para ir para o campo de assunto
+pyperclip.copy("Relatório de vendas")
+pyautogui.hotkey("ctrl", "v")
+pyautogui.press("tab") # apertar tab para ir para o corpo do e-mail
+texto = f"""
+Prezados, bom dia
+
+Segue o relatório de vendas do mês de hoje.
+
+Faturamento: R${faturamento:,.2f}
+Quantidade de produtos vendidos: {qtdd_produtos:,}
+
+Qualquer dúvida estou à disposição.
+"""
+
+pyperclip.copy(texto) # Copia o texto para a área de transferência
+pyautogui.hotkey("ctrl", "v") # Cola no corpo do e-mail
+
+pyautogui.click(x=837, y=822)
